@@ -499,7 +499,7 @@ $array = Arr::wrap(null);
 
 // []
 ```
-## !!! WE DON'T RECOMMAND USING THIS FUNCTIONS FOR AVOIDING ANY CONFLICT BETWEEN MODULES, INSTEAD USING THEIR ABOVE OOP EQUIVALENTS !!!
+## We do not recommend using the functions below to avoid any conflict of functionality. The above equivalents may be used.
 
 ### data_fill()
 The `data_fill` function sets a missing value within a nested array or object using "dot" notation:
