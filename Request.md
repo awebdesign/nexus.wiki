@@ -1,5 +1,7 @@
 ## Working with Request
 
+The Request object facilitates working with native OpenCart request object decorating it with more elegant accesors and mutators and many new methods.
+
 ```
 use Aweb\Nexus\Request;
 ```
