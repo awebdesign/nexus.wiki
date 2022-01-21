@@ -1,10 +1,9 @@
 # Helpers
 
 ## Arrays & Objects (Laravel like methods)
-
+```
 ### Arr::accessible()
 The `Arr::accessible` method determines if the given value is array accessible:
-
 ```
 use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
@@ -25,11 +24,9 @@ $isAccessible = Arr::accessible(new stdClass);
 
 // false
 ```
-
 ### Arr::add()
 The `Arr::add` method adds a given key / value pair to an array if the given key doesn't already exist in the array or is set to null:
-
-`
+```
 use Illuminate\Support\Arr;
 
 $array = Arr::add(['name' => 'Desk'], 'price', 100);
@@ -39,23 +36,19 @@ $array = Arr::add(['name' => 'Desk'], 'price', 100);
 $array = Arr::add(['name' => 'Desk', 'price' => null], 'price', 100);
 
 // ['name' => 'Desk', 'price' => 100]
-`
-
+```
 ### Arr::collapse()
 The `Arr::collapse` method collapses an array of arrays into a single array:
-
-`
+```
 use Illuminate\Support\Arr;
 
 $array = Arr::collapse([[1, 2, 3], [4, 5, 6], [7, 8, 9]]);
 
 // [1, 2, 3, 4, 5, 6, 7, 8, 9]
-`
-
+```
 ### Arr::crossJoin()
 The `Arr::crossJoin` method cross joins the given arrays, returning a Cartesian product with all possible permutations:
-
-`
+```
 use Illuminate\Support\Arr;
 
 $matrix = Arr::crossJoin([1, 2], ['a', 'b']);
@@ -83,12 +76,10 @@ $matrix = Arr::crossJoin([1, 2], ['a', 'b'], ['I', 'II']);
         [2, 'b', 'II'],
     ]
 */
-`
-
+```
 ### Arr::divide()
 The `Arr::divide` method returns two arrays: one containing the keys and the other containing the values of the given array:
-
-`
+```
 use Illuminate\Support\Arr;
 
 [$keys, $values] = Arr::divide(['name' => 'Desk']);
@@ -96,6 +87,7 @@ use Illuminate\Support\Arr;
 // $keys: ['name']
 
 // $values: ['Desk']
+```
 ### Arr::dot()
 The Arr::dot method flattens a multi-dimensional array into a single level array that uses "dot" notation to indicate depth:
 
@@ -106,12 +98,10 @@ $array = ['products' => ['desk' => ['price' => 100]]];
 $flattened = Arr::dot($array);
 
 // ['products.desk.price' => 100]
-`
-
+```
 ### Arr::except()
 The `Arr::except` method removes the given key / value pairs from an array:
-
-`
+```
 use Illuminate\Support\Arr;
 
 $array = ['name' => 'Desk', 'price' => 100];
@@ -119,11 +109,10 @@ $array = ['name' => 'Desk', 'price' => 100];
 $filtered = Arr::except($array, ['price']);
 
 // ['name' => 'Desk']
-`
-
+```
 ### Arr::exists()
 The `Arr::exists` method checks that the given key exists in the provided array:
-`
+```
 use Illuminate\Support\Arr;
 
 $array = ['name' => 'John Doe', 'age' => 17];
@@ -135,10 +124,10 @@ $exists = Arr::exists($array, 'name');
 $exists = Arr::exists($array, 'salary');
 
 // false
-`
+```
 ### Arr::first()
 The `Arr::first` method returns the first element of an array passing a given truth test:
-`
+```
 use Illuminate\Support\Arr;
 
 $array = [100, 200, 300];
@@ -153,10 +142,10 @@ A default value may also be passed as the third parameter to the method. This va
 use Illuminate\Support\Arr;
 
 $first = Arr::first($array, $callback, $default);
-`
+```
 ### Arr::flatten()
 The `Arr::flatten` method flattens a multi-dimensional array into a single level array:
-`
+```
 use Illuminate\Support\Arr;
 
 $array = ['name' => 'Joe', 'languages' => ['PHP', 'Ruby']];
@@ -164,10 +153,10 @@ $array = ['name' => 'Joe', 'languages' => ['PHP', 'Ruby']];
 $flattened = Arr::flatten($array);
 
 // ['Joe', 'PHP', 'Ruby']
-`
+```
 ### Arr::forget()
 The `Arr::forget` method removes a given key / value pair from a deeply nested array using "dot" notation:
-`
+```
 use Illuminate\Support\Arr;
 
 $array = ['products' => ['desk' => ['price' => 100]]];
@@ -176,10 +165,10 @@ Arr::forget($array, 'products.desk');
 
 // ['products' => []]
 
-`
+```
 ### Arr::get()
 The `Arr::get` method retrieves a value from a deeply nested array using "dot" notation:
-
+``
 use Illuminate\Support\Arr;
 
 $array = ['products' => ['desk' => ['price' => 100]]];
@@ -194,10 +183,10 @@ use Illuminate\Support\Arr;
 $discount = Arr::get($array, 'products.desk.discount', 0);
 
 / 0
-`
+```
 ### Arr::has()
 The `Arr::has` method checks whether a given item or items exists in an array using "dot" notation:
-`
+```
 use Illuminate\Support\Arr;
 
 $array = ['product' => ['name' => 'Desk', 'price' => 100]];
@@ -209,10 +198,10 @@ $contains = Arr::has($array, 'product.name');
 $contains = Arr::has($array, ['product.price', 'product.discount']);
 
 / false
-`
+```
 ### Arr::hasAny()
 The `Arr::hasAny` method checks whether any item in a given set exists in an array using "dot" notation:
-`
+```
 use Illuminate\Support\Arr;
 
 $array = ['product' => ['name' => 'Desk', 'price' => 100]];
@@ -228,10 +217,10 @@ $contains = Arr::hasAny($array, ['product.name', 'product.discount']);
 $contains = Arr::hasAny($array, ['category', 'product.discount']);
 
 / false
-`
+```
 ### Arr::isAssoc()
-The `Arr::isAssoc` returns true if the given array is an associative array. An array is considered "associative" if it doesn't have sequential numerical keys beginning `with zero:
-
+The `Arr::isAssoc` returns true if the given array is an associative array. An array is considered "associative" if it doesn't have sequential numerical keys beginning with zero
+```
 use Illuminate\Support\Arr;
 
 $isAssoc = Arr::isAssoc(['product' => ['name' => 'Desk', 'price' => 100]]);
@@ -241,10 +230,10 @@ $isAssoc = Arr::isAssoc(['product' => ['name' => 'Desk', 'price' => 100]]);
 $isAssoc = Arr::isAssoc([1, 2, 3]);
 
 / false
-`
+```
 ### Arr::last()
 The `Arr::last` method returns the last element of an array passing a given truth test:
-`
+```
 use Illuminate\Support\Arr;
 
 $array = [100, 200, 300, 110];
@@ -269,10 +258,10 @@ $array = ['name' => 'Desk', 'price' => 100, 'orders' => 10];
 $slice = Arr::only($array, ['name', 'price']);
 
 / ['name' => 'Desk', 'price' => 100]
-`
+```
 ### Arr::pluck()
 The `Arr::pluck` method retrieves all of the values for a given key from an array:
-`
+```
 use Illuminate\Support\Arr;
 
 $array = [
@@ -290,10 +279,10 @@ use Illuminate\Support\Arr;
 $names = Arr::pluck($array, 'developer.name', 'developer.id');
 
 / [1 => 'Taylor', 2 => 'Abigail']
-`
+```
 ### Arr::prepend()
 The `Arr::prepend` method will push an item onto the beginning of an array:
-`
+```
 use Illuminate\Support\Arr;
 
 $array = ['one', 'two', 'three', 'four'];
@@ -310,10 +299,10 @@ $array = ['price' => 100];
 $array = Arr::prepend($array, 'Desk', 'name');
 
 / ['name' => 'Desk', 'price' => 100]
-`
+```
 ### Arr::pull()
 The `Arr::pull` method returns and removes a key / value pair from an array:
-`
+```
 use Illuminate\Support\Arr;
 
 $array = ['name' => 'Desk', 'price' => 100];
@@ -328,10 +317,10 @@ A default value may be passed as the third argument to the method. This value wi
 use Illuminate\Support\Arr;
 
 value = Arr::pull($array, $key, $default);
-`
+```
 ### Arr::query()
 The `Arr::query` method converts the array into a query string:
-`
+```
 use Illuminate\Support\Arr;
 
 $array = [
@@ -345,10 +334,10 @@ $array = [
 Arr::query($array);
 
 / name=Taylor&order[column]=created_at&order[direction]=desc
-`
+```
 ### Arr::random()
 The `Arr::random` method returns a random value from an array:
-`
+```
 use Illuminate\Support\Arr;
 
 $array = [1, 2, 3, 4, 5];
@@ -363,10 +352,10 @@ use Illuminate\Support\Arr;
 $items = Arr::random($array, 2);
 
 / [2, 5] - (retrieved randomly)
-`
+```
 ### Arr::set()
 The `Arr::set` method sets a value within a deeply nested array using "dot" notation:
-`
+```
 use Illuminate\Support\Arr;
 
 $array = ['products' => ['desk' => ['price' => 100]]];
@@ -374,19 +363,19 @@ $array = ['products' => ['desk' => ['price' => 100]]];
 Arr::set($array, 'products.desk.price', 200);
 
 / ['products' => ['desk' => ['price' => 200]]]
-`
+```
 ### Arr::shuffle()
 The `Arr::shuffle` method randomly shuffles the items in the array:
-`
+```
 use Illuminate\Support\Arr;
 
 $array = Arr::shuffle([1, 2, 3, 4, 5]);
 
 / [3, 2, 5, 1, 4] - (generated randomly)
-`
+```
 ### Arr::sort()
 The `Arr::sort` method sorts an array by its values:
-`
+```
 use Illuminate\Support\Arr;
 
 $array = ['Desk', 'Table', 'Chair'];
@@ -415,10 +404,11 @@ $sorted = array_values(Arr::sort($array, function ($value) {
         ['name' => 'Table'],
     ]
 /
-`
+```
 ### Arr::sortRecursive()
-The `Arr::sortRecursive` method recursively sorts an array using the sort function for numerically indexed sub-arrays and the ksort function for associative sub-arrays:
-`
+The `Arr::sortRecursive` method recursively sorts an array using the sort function for numerically indexed sub-arrays and the ksort function for associative and subasociative array
+
+````
 use Illuminate\Support\Arr;
 
 $array = [
@@ -436,10 +426,9 @@ $sorted = Arr::sortRecursive($array);
         ['Li', 'Roman', 'Taylor'],
     ]
 /
-`
+```
 ### Arr::toCssClasses()
-The `Arr::toCssClasses` conditionally compiles a CSS class string. The method accepts an array of classes where the array key contains the class or classes you wish to add, while the value is a boolean expression. If the array element has a numeric key, it will always be included in the rendered class list:
-`
+The `Arr::toCssClasses` conditionally compiles a CSS class string. The method accepts an array of classes where the array key contains the class or classes you ````
 use Illuminate\Support\Arr;
 
 $isActive = false;
@@ -452,7 +441,7 @@ $classes = Arr::toCssClasses($array);
 /*
     'p-4 bg-red'
 */
-This method powers Laravel's functionality allowing merging classes with a Blade component's attribute bag as well as the @class Blade directive.
+``This method powers Laravel's functionality allowing merging classes with a Blade component's attribute bag as well as the @class Blade directive.
 ### Arr::undot()
 ``
 The Arr`::undot method expands a single-dimensional array that uses "dot" notation into a multi-dimensional array:
@@ -467,10 +456,10 @@ $array = [
 $array = Arr::undot($array);
 
 / ['user' => ['name' => 'Kevin Malone', 'occupation' => 'Accountant']]
-`
+```
 ### Arr::where()
 The `Arr::where` method filters an array using the given closure:
-`
+```
 use Illuminate\Support\Arr;
 
 $array = [100, '200', 300, '400', 500];
@@ -480,10 +469,10 @@ $filtered = Arr::where($array, function ($value, $key) {
 });
 
 / [1 => '200', 3 => '400']
-`
+```
 ### Arr::whereNotNull()
 The `Arr::whereNotNull` method removes all null values from the given array:
-`
+```
 use Illuminate\Support\Arr;
 
 $array = [0, null];
@@ -491,10 +480,10 @@ $array = [0, null];
 $filtered = Arr::whereNotNull($array);
 
 / [0 => 0]
-`
+```
 ### Arr::wrap()
 The `Arr::wrap` method wraps the given value in an array. If the given value is already an array it will be returned without modification:
-`
+```
 use Illuminate\Support\Arr;
 
 $string = 'Laravel';
@@ -508,11 +497,11 @@ use Illuminate\Support\Arr;
 
 $array = Arr::wrap(null);
 
-/ []
-`
+// []
+```
 ### data_fill()
-The data_fill function sets a missing value within a nested array or object using "dot" notation:
-
+The `data_fill` function sets a missing value within a nested array or object using "dot" notation:
+```
 $data = ['products' => ['desk' => ['price' => 100]]];
 
 data_fill($data, 'products.desk.price', 200);
@@ -541,10 +530,10 @@ data_fill($data, 'products.*.price', 200);
         ],
     ]
 /
-`
+```
 ### data_get()
-The data_get function retrieves a value from a nested array or object using "dot" notation:
-
+The `data_get` function retrieves a value from a nested array or object using "dot" notation:
+```
 $data = ['products' => ['desk' => ['price' => 100]]];
 
 $price = data_get($data, 'products.desk.price');
@@ -565,10 +554,10 @@ $data = [
 data_get($data, '*.name');
 
 / ['Desk 1', 'Desk 2'];
-`
+```
 ### data_set()
-The data_set function sets a value within a nested array or object using "dot" notation:
-
+The `data_set` function sets a value within a nested array or object using "dot" notation:
+```
 $data = ['products' => ['desk' => ['price' => 100]]];
 
 data_set($data, 'products.desk.price', 200);
@@ -600,21 +589,22 @@ $data = ['products' => ['desk' => ['price' => 100]]];
 data_set($data, 'products.desk.price', 200, $overwrite = false);
 
 / ['products' => ['desk' => ['price' => 100]]]
-`
+```
 ### head()
-The head function returns the first element in the given array:
-
+The `head` function returns the first element in the given array:
+```
 $array = [100, 200, 300];
 
 $first = head($array);
 
 / 100
-`
+```
 ### last()
-The last function returns the last element in the given array:
-
+The `last` function returns the last element in the given array:
+```
 $array = [100, 200, 300];
 
 $last = last($array);
 
 // 300
+```
