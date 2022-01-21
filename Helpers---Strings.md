@@ -11,8 +11,8 @@ $slice = Str::after('This is my name', 'This is');
 // ' my name'
 ```
 ### Str::afterLast()
-The `Str::afterLast` method returns everything after the last occurrence of the given value in a string. The entire string will be returned if the value does not ```exist within the string:
-
+The `Str::afterLast` method returns everything after the last occurrence of the given value in a string. The entire string will be returned if the value does not exist within the string:
+```
 use Illuminate\Support\Str;
 
 $slice = Str::afterLast('App\Http\Controllers\Controller', '\\');
@@ -72,8 +72,9 @@ use Illuminate\Support\Str;
 $contains = Str::contains('This is my name', 'my');
 
 // true
+```
 You may also pass an array of values to determine if the given string contains any of the values in the array:
-
+```
 use Illuminate\Support\Str;
 
 $contains = Str::contains('This is my name', ['my', 'foo']);
@@ -97,8 +98,9 @@ use Illuminate\Support\Str;
 $result = Str::endsWith('This is my name', 'name');
 
 // true
+```
 You may also pass an array of values to determine if the given string ends with any of the values in the array:
-
+```
 use Illuminate\Support\Str;
 
 $result = Str::endsWith('This is my name', ['name', 'foo']);
@@ -123,8 +125,8 @@ $adjusted = Str::finish('this/string/', '/');
 // this/string/
 ```
 ### Str::headline()
-The `Str::headline` method will convert strings delimited by casing, hyphens, or underscores into a space delimited string with each word's first letter ```capitalized:
-
+The `Str::headline` method will convert strings delimited by casing, hyphens, or underscores into a space delimited string with each word's first letter capitalized:
+```
 use Illuminate\Support\Str;
 
 $headline = Str::headline('steve_jobs');
@@ -304,8 +306,9 @@ $plural = Str::plural('car');
 $plural = Str::plural('child');
 
 // children
+```
 You may provide an integer as a second argument to the function to retrieve the singular or plural form of the string:
-
+```
 use Illuminate\Support\Str;
 
 $plural = Str::plural('child', 2);
@@ -328,8 +331,9 @@ $plural = Str::pluralStudly('VerifiedHuman');
 $plural = Str::pluralStudly('UserFeedback');
 
 // UserFeedback
+```
 You may provide an integer as a second argument to the function to retrieve the singular or plural form of the string:
-
+```
 use Illuminate\Support\Str;
 
 $plural = Str::pluralStudly('VerifiedHuman', 2);
@@ -357,9 +361,9 @@ $string = 'Peter Piper picked a peck of pickled peppers.';
 $removed = Str::remove('e', $string);
 
 // Ptr Pipr pickd a pck of pickld ppprs.
+```
 You may also pass false as a third argument to the remove method to ignore case when removing strings.
 
-```
 ### Str::replace()
 The `Str::replace` method replaces a given string within the string:
 ```
@@ -465,8 +469,9 @@ use Illuminate\Support\Str;
 $result = Str::startsWith('This is my name', 'This');
 
 // true
+```
 If an array of possible values is passed, the startsWith method will return true if the string begins with any of the given values:
-
+```
 $result = Str::startsWith('This is my name', ['This', 'That', 'There']);
 
 // true
