@@ -1,4 +1,4 @@
-# Helpers
+# Helpers - Arrays & Objects
 
 ## Arrays & Objects (Laravel like methods)
 ### Arr::accessible()
@@ -88,8 +88,8 @@ use Illuminate\Support\Arr;
 // $values: ['Desk']
 ```
 ### Arr::dot()
-The Arr::dot method flattens a multi-dimensional array into a single level array that uses "dot" notation to indicate depth:
-
+The `Arr::dot` method flattens a multi-dimensional array into a single level array that uses "dot" notation to indicate depth:
+```
 use Illuminate\Support\Arr;
 
 $array = ['products' => ['desk' => ['price' => 100]]];
@@ -167,7 +167,7 @@ Arr::forget($array, 'products.desk');
 ```
 ### Arr::get()
 The `Arr::get` method retrieves a value from a deeply nested array using "dot" notation:
-``
+```
 use Illuminate\Support\Arr;
 
 $array = ['products' => ['desk' => ['price' => 100]]];
@@ -407,7 +407,7 @@ $sorted = array_values(Arr::sort($array, function ($value) {
 ### Arr::sortRecursive()
 The `Arr::sortRecursive` method recursively sorts an array using the sort function for numerically indexed sub-arrays and the ksort function for associative and subasociative array
 
-````
+```
 use Illuminate\Support\Arr;
 
 $array = [
@@ -428,6 +428,7 @@ $sorted = Arr::sortRecursive($array);
 ```
 ### Arr::toCssClasses()
 The `Arr::toCssClasses` conditionally compiles a CSS class string. The method accepts an array of classes where the array key contains the class or classes you ````
+```
 use Illuminate\Support\Arr;
 
 $isActive = false;
@@ -440,11 +441,11 @@ $classes = Arr::toCssClasses($array);
 /*
     'p-4 bg-red'
 */
-``This method powers Laravel's functionality allowing merging classes with a Blade component's attribute bag as well as the @class Blade directive.
+This method powers Laravel's functionality allowing merging classes with a Blade component's attribute bag as well as the @class Blade directive.
+```
 ### Arr::undot()
-``
-The Arr`::undot method expands a single-dimensional array that uses "dot" notation into a multi-dimensional array:
-
+The `Arr::undot` method expands a single-dimensional array that uses "dot" notation into a multi-dimensional array:
+```
 use Illuminate\Support\Arr;
 
 $array = [
@@ -498,6 +499,8 @@ $array = Arr::wrap(null);
 
 // []
 ```
+## !!! WE DON'T RECOMMAND USING THIS FUNCTIONS FOR AVOIDING ANY CONFLICT BETWEEN MODULES, INSTEAD USING THEIR ABOVE OOP EQUIVALENTS !!!
+
 ### data_fill()
 The `data_fill` function sets a missing value within a nested array or object using "dot" notation:
 ```
