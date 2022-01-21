@@ -1,6 +1,6 @@
 # Helpers - Arrays & Objects
 
-## Arrays & Objects (Laravel like methods)
+## (Laravel like methods)
 ### Arr::accessible()
 The `Arr::accessible` method determines if the given value is array accessible:
 ```
