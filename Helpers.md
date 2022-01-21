@@ -5,7 +5,7 @@
 ### Arr::accessible()
 The `Arr::accessible` method determines if the given value is array accessible:
 
-`
+```
 use Illuminate\Support\Arr;
 use Illuminate\Support\Collection;
 
@@ -24,7 +24,7 @@ $isAccessible = Arr::accessible('abc');
 $isAccessible = Arr::accessible(new stdClass);
 
 // false
-`
+```
 
 ### Arr::add()
 The `Arr::add` method adds a given key / value pair to an array if the given key doesn't already exist in the array or is set to null:
