@@ -136,8 +136,9 @@ $first = Arr::first($array, function ($value, $key) {
 });
 
 // 200
+```
 A default value may also be passed as the third parameter to the method. This value will be returned if no value passes the truth test:
-
+```
 use Illuminate\Support\Arr;
 
 $first = Arr::first($array, $callback, $default);
@@ -175,8 +176,9 @@ $array = ['products' => ['desk' => ['price' => 100]]];
 $price = Arr::get($array, 'products.desk.price');
 
 // 100
+```
 The Arr::get method also accepts a default value, which will be returned if the specified key is not present in the array:
-
+```
 use Illuminate\Support\Arr;
 
 $discount = Arr::get($array, 'products.desk.discount', 0);
@@ -242,21 +244,23 @@ $last = Arr::last($array, function ($value, $key) {
 });
 
 // 300
+```
 A default value may be passed as the third argument to the method. This value will be returned if no value passes the truth test:
-
+```
 use Illuminate\Support\Arr;
 
 $last = Arr::last($array, $callback, $default);
-Arr::only()
-The Arr::only method returns only the specified key / value pairs from the given array:
-
+```
+### Arr::only()
+The `Arr::only` method returns only the specified key / value pairs from the given array:
+```
 use Illuminate\Support\Arr;
 
 $array = ['name' => 'Desk', 'price' => 100, 'orders' => 10];
 
 $slice = Arr::only($array, ['name', 'price']);
 
-/ ['name' => 'Desk', 'price' => 100]
+// ['name' => 'Desk', 'price' => 100]
 ```
 ### Arr::pluck()
 The `Arr::pluck` method retrieves all of the values for a given key from an array:
@@ -271,13 +275,14 @@ $array = [
 $names = Arr::pluck($array, 'developer.name');
 
 // ['Taylor', 'Abigail']
+```
 You may also specify how you wish the resulting list to be keyed:
-
+```
 use Illuminate\Support\Arr;
 
 $names = Arr::pluck($array, 'developer.name', 'developer.id');
 
-/ [1 => 'Taylor', 2 => 'Abigail']
+// [1 => 'Taylor', 2 => 'Abigail']
 ```
 ### Arr::prepend()
 The `Arr::prepend` method will push an item onto the beginning of an array:
@@ -289,15 +294,16 @@ $array = ['one', 'two', 'three', 'four'];
 $array = Arr::prepend($array, 'zero');
 
 // ['zero', 'one', 'two', 'three', 'four']
+```
 If needed, you may specify the key that should be used for the value:
-
+```
 use Illuminate\Support\Arr;
 
 $array = ['price' => 100];
 
 $array = Arr::prepend($array, 'Desk', 'name');
 
-/ ['name' => 'Desk', 'price' => 100]
+// ['name' => 'Desk', 'price' => 100]
 ```
 ### Arr::pull()
 The `Arr::pull` method returns and removes a key / value pair from an array:
@@ -311,8 +317,9 @@ $name = Arr::pull($array, 'name');
 // $name: Desk
 
 // $array: ['price' => 100]
+```
 A default value may be passed as the third argument to the method. This value will be returned if the key doesn't exist:
-
+```
 use Illuminate\Support\Arr;
 
 value = Arr::pull($array, $key, $default);
@@ -332,7 +339,7 @@ $array = [
 
 Arr::query($array);
 
-/ name=Taylor&order[column]=created_at&order[direction]=desc
+// name=Taylor&order[column]=created_at&order[direction]=desc
 ```
 ### Arr::random()
 The `Arr::random` method returns a random value from an array:
@@ -344,13 +351,14 @@ $array = [1, 2, 3, 4, 5];
 $random = Arr::random($array);
 
 // 4 - (retrieved randomly)
+```
 You may also specify the number of items to return as an optional second argument. Note that providing this argument will return an array even if only one item is desired:
-
+```
 use Illuminate\Support\Arr;
 
 $items = Arr::random($array, 2);
 
-/ [2, 5] - (retrieved randomly)
+// [2, 5] - (retrieved randomly)
 ```
 ### Arr::set()
 The `Arr::set` method sets a value within a deeply nested array using "dot" notation:
@@ -361,7 +369,7 @@ $array = ['products' => ['desk' => ['price' => 100]]];
 
 Arr::set($array, 'products.desk.price', 200);
 
-/ ['products' => ['desk' => ['price' => 200]]]
+// ['products' => ['desk' => ['price' => 200]]]
 ```
 ### Arr::shuffle()
 The `Arr::shuffle` method randomly shuffles the items in the array:
@@ -370,7 +378,7 @@ use Illuminate\Support\Arr;
 
 $array = Arr::shuffle([1, 2, 3, 4, 5]);
 
-/ [3, 2, 5, 1, 4] - (generated randomly)
+// [3, 2, 5, 1, 4] - (generated randomly)
 ```
 ### Arr::sort()
 The `Arr::sort` method sorts an array by its values:
@@ -382,8 +390,9 @@ $array = ['Desk', 'Table', 'Chair'];
 $sorted = Arr::sort($array);
 
 // ['Chair', 'Desk', 'Table']
+```
 You may also sort the array by the results of a given closure:
-
+```
 use Illuminate\Support\Arr;
 
 $array = [
@@ -402,7 +411,7 @@ $sorted = array_values(Arr::sort($array, function ($value) {
         ['name' => 'Desk'],
         ['name' => 'Table'],
     ]
-/
+*/
 ```
 ### Arr::sortRecursive()
 The `Arr::sortRecursive` method recursively sorts an array using the sort function for numerically indexed sub-arrays and the ksort function for associative and subasociative array
@@ -424,7 +433,7 @@ $sorted = Arr::sortRecursive($array);
         ['one' => 1, 'three' => 3, 'two' => 2],
         ['Li', 'Roman', 'Taylor'],
     ]
-/
+*/
 ```
 ### Arr::toCssClasses()
 The `Arr::toCssClasses` conditionally compiles a CSS class string. The method accepts an array of classes where the array key contains the class or classes you ````
@@ -441,8 +450,9 @@ $classes = Arr::toCssClasses($array);
 /*
     'p-4 bg-red'
 */
-This method powers Laravel's functionality allowing merging classes with a Blade component's attribute bag as well as the @class Blade directive.
 ```
+This method powers Laravel's functionality allowing merging classes with a Blade component's attribute bag as well as the @class Blade directive.
+
 ### Arr::undot()
 The `Arr::undot` method expands a single-dimensional array that uses "dot" notation into a multi-dimensional array:
 ```
@@ -455,7 +465,7 @@ $array = [
 
 $array = Arr::undot($array);
 
-/ ['user' => ['name' => 'Kevin Malone', 'occupation' => 'Accountant']]
+// ['user' => ['name' => 'Kevin Malone', 'occupation' => 'Accountant']]
 ```
 ### Arr::where()
 The `Arr::where` method filters an array using the given closure:
@@ -468,7 +478,7 @@ $filtered = Arr::where($array, function ($value, $key) {
     return is_string($value);
 });
 
-/ [1 => '200', 3 => '400']
+// [1 => '200', 3 => '400']
 ```
 ### Arr::whereNotNull()
 The `Arr::whereNotNull` method removes all null values from the given array:
@@ -479,7 +489,7 @@ $array = [0, null];
 
 $filtered = Arr::whereNotNull($array);
 
-/ [0 => 0]
+// [0 => 0]
 ```
 ### Arr::wrap()
 The `Arr::wrap` method wraps the given value in an array. If the given value is already an array it will be returned without modification:
@@ -491,8 +501,9 @@ $string = 'Laravel';
 $array = Arr::wrap($string);
 
 // ['Laravel']
+```
 If the given value is null, an empty array will be returned:
-
+```
 use Illuminate\Support\Arr;
 
 $array = Arr::wrap(null);
@@ -513,8 +524,9 @@ data_fill($data, 'products.desk.price', 200);
 data_fill($data, 'products.desk.discount', 10);
 
 // ['products' => ['desk' => ['price' => 100, 'discount' => 10]]]
+```
 This function also accepts asterisks as wildcards and will fill the target accordingly:
-
+```
 $data = [
     'products' => [
         ['name' => 'Desk 1', 'price' => 100],
@@ -531,7 +543,7 @@ data_fill($data, 'products.*.price', 200);
             ['name' => 'Desk 2', 'price' => 200],
         ],
     ]
-/
+*/
 ```
 ### data_get()
 The `data_get` function retrieves a value from a nested array or object using "dot" notation:
@@ -541,13 +553,15 @@ $data = ['products' => ['desk' => ['price' => 100]]];
 $price = data_get($data, 'products.desk.price');
 
 // 100
+```
 The data_get function also accepts a default value, which will be returned if the specified key is not found:
-
+```
 $discount = data_get($data, 'products.desk.discount', 0);
 
 // 0
+```
 The function also accepts wildcards using asterisks, which may target any key of the array or object:
-
+```
 $data = [
     'product-one' => ['name' => 'Desk 1', 'price' => 100],
     'product-two' => ['name' => 'Desk 2', 'price' => 150],
@@ -555,7 +569,7 @@ $data = [
 
 data_get($data, '*.name');
 
-/ ['Desk 1', 'Desk 2'];
+// ['Desk 1', 'Desk 2'];
 ```
 ### data_set()
 The `data_set` function sets a value within a nested array or object using "dot" notation:
@@ -565,8 +579,9 @@ $data = ['products' => ['desk' => ['price' => 100]]];
 data_set($data, 'products.desk.price', 200);
 
 // ['products' => ['desk' => ['price' => 200]]]
+```
 This function also accepts wildcards using asterisks and will set values on the target accordingly:
-
+```
 $data = [
     'products' => [
         ['name' => 'Desk 1', 'price' => 100],
@@ -584,13 +599,14 @@ data_set($data, 'products.*.price', 200);
         ],
     ]
 */
+```
 By default, any existing values are overwritten. If you wish to only set a value if it doesn't exist, you may pass false as the fourth argument to the function:
-
+```
 $data = ['products' => ['desk' => ['price' => 100]]];
 
 data_set($data, 'products.desk.price', 200, $overwrite = false);
 
-/ ['products' => ['desk' => ['price' => 100]]]
+// ['products' => ['desk' => ['price' => 100]]]
 ```
 ### head()
 The `head` function returns the first element in the given array:
@@ -599,7 +615,7 @@ $array = [100, 200, 300];
 
 $first = head($array);
 
-/ 100
+// 100
 ```
 ### last()
 The `last` function returns the last element in the given array:
