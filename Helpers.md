@@ -626,3 +626,29 @@ $last = last($array);
 
 // 300
 ```
+
+### _alerts(string $param = "success" | "warning" | "errors") ***Util helper***
+Will show a bootstrap alert element containing: success, warning or errors by default
+```
+<?php _alerts(); ?>
+
+//will show
+<div class="alert alert-danger">
+	<ul>
+		<li>Error 1</li>
+		<li>Error 2</li>
+	</ul>
+</div>
+
+all the messages are taken from flash sessions using:
+Session::errors()
+Session::success()
+Session::warning()
+```
+### _error(string $fieldName) ***Util helper***
+Will show an error message for a specific field
+```
+<?php _error('first_name'); ?>
+
+//<span class="text-danger">First Name is required</span>
+```
