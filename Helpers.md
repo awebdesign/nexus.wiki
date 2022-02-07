@@ -652,3 +652,27 @@ Will show an error message for a specific field
 
 //<span class="text-danger">First Name is required</span>
 ```
+### route(string $name, array $params = [], $force = null)
+The `route` function returns the url of an opencart route
+Additional params can be send as array on $params
+By default url are created depending from where the request is comming from. That means a request to route('common/nexus') from an admin controller will create the url to admin folder including the user token added. If the controller is located on catalog the url will create a url for catalog. 
+If you need to change the location of the app you can change the value of $force param.
+```
+echo route('common/nexus');
+
+// http://nexus.com/admin/index.php?route=common/nexus&token=token_value_here
+```
+### isCompatible()
+checks if nexus is compatible or not with your OpenCart version
+```
+### getToken()
+returns the user token for admin folder. This will solve the cross compatible versions between oc2 and oc3
+```
+### getTokenKey()
+returns the user token key for admin folder.
+
+echo getTokenKey()
+
+//for OC3: user_token
+//for OC2: token
+```
