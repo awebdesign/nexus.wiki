@@ -664,13 +664,13 @@ echo route('common/nexus');
 ```
 ### isCompatible()
 checks if nexus is compatible or not with your OpenCart version
-```
+
 ### getToken()
 returns the user token for admin folder. This will solve the cross compatible versions between oc2 and oc3
-```
+
 ### getTokenKey()
 returns the user token key for admin folder.
-
+```
 echo getTokenKey()
 
 //for OC3: user_token
